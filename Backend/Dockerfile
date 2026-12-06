@@ -1,8 +1,12 @@
+FROM node:22-slim AS nodesource
+
 FROM python:3.11-slim
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg nodejs \
+    && apt-get install -y --no-install-recommends ffmpeg \
     && rm -rf /var/lib/apt/lists/*
+
+COPY --from=nodesource /usr/local/bin/node /usr/local/bin/node
 
 WORKDIR /app
 
