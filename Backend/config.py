@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     qdrant_url: str
     qdrant_api_key: str = ''
     apify_api_token: str = ''
+    youtube_cookies_b64: str = ''
 
     # models
     gemini_model: str = 'gemini-2.5-flash'

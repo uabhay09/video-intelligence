@@ -5,6 +5,7 @@ from youtube_transcript_api import YouTubeTranscriptApi
 
 from services.models import VideoData
 from services.utils import fmt_date
+from services.ytdlp_opts import ytdlp_extra_opts
 
 log = logging.getLogger(__name__)
 
@@ -15,6 +16,8 @@ def fetch_metadata(url: str, video_id: str) -> VideoData:
         'no_warnings': True,
         'skip_download': True,
         'noplaylist': True,
+        'ignore_no_formats_error': True,
+        **ytdlp_extra_opts(),
     }
     with yt_dlp.YoutubeDL(opts) as ydl:
         info = ydl.extract_info(url, download=False)

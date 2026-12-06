@@ -9,6 +9,7 @@ import yt_dlp
 from faster_whisper import WhisperModel
 
 from config import settings
+from services.ytdlp_opts import ytdlp_extra_opts
 
 log = logging.getLogger(__name__)
 
@@ -17,6 +18,7 @@ _transcribe_slot = threading.Semaphore(1)   # only one transcription at a time
 
 
 def get_model() -> WhisperModel:
+    # Loaded once, on first use, then reused for every request.
     global _model
     if _model is None:
         log.info('Loading faster-whisper model: %s', settings.whisper_model)
@@ -38,6 +40,7 @@ def download_audio_with_ytdlp(page_url: str, out_dir: str) -> str:
                 'preferredquality': '64',
             }
         ],
+        **ytdlp_extra_opts(),
     }
     with yt_dlp.YoutubeDL(opts) as ydl:
         ydl.download([page_url])
@@ -74,6 +77,8 @@ def transcribe_url(page_url: str, direct_media_url: str = '') -> list[dict]:
                 media_path = download_audio_with_ytdlp(page_url, tmp)
                 log.info('Downloaded audio with yt-dlp')
 
+            # `segments` is a generator: the transcription happens while we loop,
+            # so this loop must stay inside the `with` block (the temp file is deleted after).
             segments, info = get_model().transcribe(media_path, beam_size=1, vad_filter=True)
             log.info('Detected language %s (p=%.2f)', info.language, info.language_probability)
 
