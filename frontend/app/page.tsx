@@ -1,9 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import ChatWindow from '@/components/ChatWindow';
 import IngestForm from '@/components/IngestForm';
 import VideoList from '@/components/VideoList';
-import ChatWindow from '@/components/ChatWindow';
 import { deleteVideo, listVideos, type Video } from '@/lib/api';
 
 export default function Home() {
@@ -44,36 +44,38 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <main className="mx-auto flex max-w-6xl flex-col gap-6 p-6 md:flex-row">
-        <aside className="w-full space-y-6 md:w-96 md:shrink-0">
-          <header>
-            <h1 className="text-xl font-semibold"> Video Intelligence</h1>
+    <div className="min-h-screen bg-slate-50 text-slate-900 md:h-screen md:overflow-hidden">
+      <main className="mx-auto flex max-w-6xl flex-col gap-6 p-6 md:h-full md:flex-row">
+        <aside className="flex w-full flex-col gap-6 md:h-full md:min-h-0 md:w-96 md:shrink-0">
+          <header className="shrink-0">
+            <h1 className="text-xl font-semibold">CreatorJoy Video Intelligence</h1>
             <p className="text-sm text-slate-600">
               Turn YouTube and Instagram videos into a knowledge base you can chat with.
             </p>
           </header>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-4">
+          <section className="shrink-0 rounded-xl border border-slate-200 bg-white p-4">
             <IngestForm onIngested={() => refresh()} />
           </section>
 
-          <section>
-            <h2 className="mb-2 text-sm font-semibold text-slate-700">
+          <section className="flex flex-col md:min-h-0 md:flex-1">
+            <h2 className="mb-2 shrink-0 text-sm font-semibold text-slate-700">
               Your videos {selected.length > 0 && `(${selected.length} selected)`}
             </h2>
-            {loadError && <p className="mb-2 text-sm text-red-600">{loadError}</p>}
-            <VideoList
-              videos={videos}
-              selected={selected}
-              loading={loading}
-              onToggle={toggle}
-              onDelete={remove}
-            />
+            {loadError && <p className="mb-2 shrink-0 text-sm text-red-600">{loadError}</p>}
+            <div className="md:min-h-0 md:flex-1 md:overflow-y-auto md:pr-1">
+              <VideoList
+                videos={videos}
+                selected={selected}
+                loading={loading}
+                onToggle={toggle}
+                onDelete={remove}
+              />
+            </div>
           </section>
         </aside>
 
-               <section className="flex-1 rounded-xl border border-slate-200 bg-white">
+        <section className="h-[80vh] overflow-hidden rounded-xl border border-slate-200 bg-white md:h-full md:min-h-0 md:flex-1">
           <ChatWindow selectedVideoIds={selected} hasVideos={videos.length > 0} />
         </section>
       </main>

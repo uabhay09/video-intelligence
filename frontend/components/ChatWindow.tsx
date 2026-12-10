@@ -134,7 +134,7 @@ export default function ChatWindow({ selectedVideoIds, hasVideos }: Props) {
       : `Searching ${selectedVideoIds.length} selected video${selectedVideoIds.length > 1 ? 's' : ''}`;
 
   return (
-    <div className="flex h-[75vh] flex-col">
+    <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2">
         <span className="text-xs text-slate-500">{scope}</span>
         <button
